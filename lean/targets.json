@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073410-9113-BurgessBoseTriplingOrdinaryBurning",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=(V,\\mathcal B)$ be a finite nonempty Steiner triple system. For distinct $x,y\\in V$, write $x*y$ for the third point of the unique block containing them.\n\nIn ordinary burning, start with no burned points. Each round chooses one source outside the previously burned set and simultaneously adds the third point of every block whose other two points were already burned. A point reached by propagation in that round may also be chosen as its source. Let $b(H)$ be the minimum number of rounds needed to burn all of $V$.\n\nFor a subsystem $K$, let $b_L(K)$ be the smallest size of an initial set of points of $K$ whose closure under pair completion is all of $K$. Call $H$ nondegenerate if every inclusion-maximal nonempty proper subsystem $K$ satisfies $b_L(K)=b_L(H)-1$.\n\nThe Bose tripling $\\operatorname{Bose}(H)$ has point set $V\\times\\mathbb Z/3\\mathbb Z$. Its blocks are $\\{(x,0),(x,1),(x,2)\\}$ for $x\\in V$ and $\\{(x,i),(y,i),(x*y,i+1)\\}$ for distinct $x,y\\in V$ and $i\\in\\mathbb Z/3\\mathbb Z$.\n\nFor each such nondegenerate $H$, does $b(H)<b(\\operatorname{Bose}(H))$ imply that $H$ is isomorphic to a projective triple system $\\mathrm{PG}(d,2)$ or an affine triple system $\\mathrm{AG}(e,3)$ for some nonnegative dimension $d$ or $e$? In the projective model the points are the nonzero vectors of $\\mathbb F_2^{d+1}$ and a distinct pair is completed by $x+y$. In the affine model the points are the vectors of $\\mathbb F_3^e$ and the completion is $-x-y$.",
+          "title": "Ordinary Burning under Bose Tripling of Steiner Triple Systems",
+          "value": "The question tests whether an increase in ordinary burning number under Bose tripling forces the input to have projective or affine geometry."
+        },
+        "zh": {
+          "statement": "设 $H=(V,\\mathcal B)$ 是有限非空斯坦纳三元系。对不同的 $x,y\\in V$，记包含它们的唯一三元组的第三点为 $x*y$。\n\n普通燃烧从空集开始。每轮从本轮开始前尚未燃烧的点中选择一个火源，同时对本轮开始前已有两点燃烧的每个三元组点燃其第三点。本轮由传播点燃的点也可选为本轮火源。记烧遍 $V$ 所需的最少轮数为 $b(H)$。\n\n对一个子系 $K$，惰性燃烧数 $b_L(K)$ 是 $K$ 中生成整个 $K$ 的最小初始点集的大小，其中生成指对点对补全取闭包。若每个按包含关系极大的非空真子系 $K$ 都满足 $b_L(K)=b_L(H)-1$，则称 $H$ 非退化。\n\nBose 三倍系 $\\operatorname{Bose}(H)$ 的点集为 $V\\times\\mathbb Z/3\\mathbb Z$。其三元组包括对每个 $x\\in V$ 的 $\\{(x,0),(x,1),(x,2)\\}$，以及对不同的 $x,y\\in V$ 和 $i\\in\\mathbb Z/3\\mathbb Z$ 的 $\\{(x,i),(y,i),(x*y,i+1)\\}$。\n\n对每个这样的非退化 $H$，若 $b(H)<b(\\operatorname{Bose}(H))$，是否必有 $H$ 同构于某个射影三元系 $\\mathrm{PG}(d,2)$ 或仿射三元系 $\\mathrm{AG}(e,3)$，其中维数 $d$ 或 $e$ 为非负整数？在射影模型中，点为 $\\mathbb F_2^{d+1}$ 的非零向量，不同点 $x,y$ 的补全为 $x+y$。在仿射模型中，点为 $\\mathbb F_3^e$ 的向量，补全为 $-x-y$。",
+          "title": "斯坦纳三元系经 Bose 三倍构造后的普通燃烧数",
+          "value": "这个问题检验 Bose 三倍构造造成的普通燃烧数上升能否刻画输入三元系的射影或仿射几何结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrea C. Burgess",
+          "Peter H. Danziger",
+          "Caleb W. Jones",
+          "Trent G. Marbach",
+          "David A. Pike"
+        ],
+        "locator": "§5, p. 19, the tripling part of the paragraph beginning “Theorems 4.7 and 4.8 also show”, with tripling taken as the Bose construction cited immediately before it ([20], Construction 2.17).",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring project refutes the specified Bose implication at the linked fixed commit. Its cyclic order-13 example is nondegenerate, lies outside both geometric families, and has ordinary burning numbers 5 and 6 before and after tripling, respectively.",
+        "revision": "25e7b23a39f66bc6ef404f10d19de94543e17f42",
+        "sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5"
+      },
+      "state": "preparing",
+      "target_digest": "076a877e3c674252723e1bc844709cd0f0ee7258479382339e6380dd52db216b"
+    }
+  }
 }
