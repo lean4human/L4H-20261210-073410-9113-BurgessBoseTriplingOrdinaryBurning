@@ -24,6 +24,30 @@
           "value": "这个问题检验 Bose 三倍构造造成的普通燃烧数上升能否刻画输入三元系的射影或仿射几何结构。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is excluded and the singleton is included as both zero-dimensional family models. It has no nonempty proper subsystem. A legal source may be redundant in the same round. Layer addition is cyclic, and natural subtraction in nondegeneracy is applied to a positive ambient lazy number.",
+        "correspondence": {
+          "conclusion": "Conclude isomorphism to some nonnegative-dimensional binary projective or ternary affine triple system. The formal conclusion is a disjunction and exact one-round growth is not required by the question.",
+          "correspondence": "Renumbering a finite carrier as Fin n preserves all block operations. Pair completion describes the Steiner blocks, closure describes subsystems, and shortest legal run length is the ordinary burning number on both sides of the comparison.",
+          "definitions": "Section 1 specifies an STS and ordinary source legality and propagation. Definition 3.2 and Theorem 3.3 identify closure for lazy burning, Definition 3.6 specifies nondegeneracy, and Definitions 4.1 and 4.2 give the two family models. The freeze explicitly gives both kinds of Bose block.",
+          "hypotheses": "For every finite nonempty Steiner triple system, require nondegeneracy and a strictly larger ordinary burning number after Bose tripling. The order is positive and all inclusion-maximal nonempty proper subsystems test nondegeneracy.",
+          "reviewer": "site-review-hiFTE1AdZ1GtU6dUHYMRV-O9G6XXVgd7bo3B6DQ7-CA",
+          "scope": "The freeze adopts the registered Bose construction and the geometric disjunction. The adjacent affine-dimension assertion in the paper corresponds to coordinatewise direct-product tripling as in the vector model of Theorem 4.8. The doubling branch, the direct-product reading, and the lazy-burning conjecture have their own source coordinates.",
+          "source_statement": "The second clause of the doubling-or-tripling question in §5, page 19, is registered for the Bose construction cited there as reference [20], Construction 2.17. The freeze asks whether the strict ordinary increase forces membership in either geometric family."
+        },
+        "dependencies": "Target.lean uses the declared Mathlib imports and its own finite-system, closure, and burning definitions. The frozen README anchors every proposal excerpt. The fixed upstream module is used only by the separate disproof submission.",
+        "domains": "Fin n with 0 < n represents finite nonempty point sets. The construction uses cyclic layers Fin 3 and a bijection with Fin (n * 3). The two geometric dimensions are natural numbers and the family maps are point bijections.",
+        "evidence": {
+          "audit_sha256": "187ddba53eb37e88dfa1167caa9093e8fca9a78f31225dc3533ab68df3f0170f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ea271fb29e183552c5acdc8ef992d8a14a4f01a35ebb995c8536708624cf201"
+        },
+        "nonvacuity": "Every finite system has a complete legal run and every subsystem has a generating seed. The singleton and one-block systems are included, and the fixed cyclic order-13 witness satisfies the antecedent and fails both family predicates.",
+        "preparer": "site-publication-25e7b23a39f66bc6ef404f10d19de94543e17f42",
+        "reviewer": "site-review-hiFTE1AdZ1GtU6dUHYMRV-O9G6XXVgd7bo3B6DQ7-CA",
+        "source_sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5",
+        "target_digest": "076a877e3c674252723e1bc844709cd0f0ee7258479382339e6380dd52db216b"
+      },
       "source": {
         "authors": [
           "Andrea C. Burgess",
@@ -38,7 +62,7 @@
         "revision": "25e7b23a39f66bc6ef404f10d19de94543e17f42",
         "sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "076a877e3c674252723e1bc844709cd0f0ee7258479382339e6380dd52db216b"
     }
   }
