@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero is excluded. Order one is allowed, with the distinct-pair condition satisfied vacuously.",
+      "clause": "finite-steiner",
+      "conclusion": "A bijection from the point set to Fin n transports the completion and all predicates used in the implication.",
+      "definitions": "The operation is the third point for a distinct pair and is idempotent on the diagonal. Cancellation and commutativity give a unique three-element block for each distinct pair.",
+      "dependencies": "The target uses Fin, the three completion laws, and the finite point set recovered from Fin n.",
+      "hypotheses": "The carrier is finite by construction and the implication explicitly requires 0 < n. The structure laws enforce the Steiner condition.",
+      "nonvacuity": "The one-point and one-block systems furnish actual nonempty instances of the encoded Steiner laws.",
+      "quantifiers": "Every system on Fin n is quantified for every positive natural order n, and relabeling covers any finite nonempty point set.",
+      "scope_and_credit": "The design and block terminology is that of Burgess and coauthors in §1, page 2. The diagonal convention encodes their distinct-pair completion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty initial set cannot propagate. A redundant source can be legal even in the final round.",
+      "clause": "ordinary-round",
+      "conclusion": "One fold step gives precisely the simultaneous propagation and source addition specified for a round of ordinary burning.",
+      "definitions": "Spread unions the old set with its pair completions and step inserts the selected source in the result. Run starts the fold and legality check at the empty set.",
+      "dependencies": "Pair enumeration uses the strict order on Fin to count each unordered distinct pair once, and the completion is commutative.",
+      "hypotheses": "At each step the source must be absent from the prior set. The same-round propagated set places no additional condition on its choice.",
+      "nonvacuity": "In a single block, a source on the third point after the first two points have burned gives a legal redundant final source.",
+      "quantifiers": "Each source in the list is tested in order, and spread takes the completions of all distinct pairs in the prior burned set.",
+      "scope_and_credit": "The round rule is the ordinary hypergraph burning rule in §1, page 3, specialized to triples of the input or its Bose system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-point system finishes in one round. After completion there is no eligible source for an extra round.",
+      "clause": "ordinary-minimum",
+      "conclusion": "The natural number returned by Nat.find counts the earliest possible finishing round of an ordinary run.",
+      "definitions": "A complete run conjoins legal choices with equality of its final set to Finset.univ. The natural minimum is its shortest possible length.",
+      "dependencies": "Run lengths depend on the preceding-state propagation fold, source legality, and the existence lemma used by Nat.find.",
+      "hypotheses": "The finite carrier supplies a full point set and at each unfinished round a source can be selected from its complement.",
+      "nonvacuity": "The existence lemma follows strict growth of the burned set and supplies a complete run for every finite input.",
+      "quantifiers": "The minimization ranges over lengths of all legal source lists whose fold starting at the empty set reaches the full point set.",
+      "scope_and_credit": "The ordinary burning number is defined in §1, page 3, and is the quantity compared in the §5 ordinary-burning question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonals add no points because completion is idempotent. An empty seed generates the empty set, so the lazy number is positive for a nonempty subsystem.",
+      "clause": "lazy-closure",
+      "conclusion": "Nat.find gives the least seed cardinality that generates the entire closed subsystem by repeated pair completion.",
+      "definitions": "The intersection of closed supersets is the closure. A closed subsystem containing the seed contains this closure, so containing the entire subsystem means equality there.",
+      "dependencies": "This minimum uses BoseBurningClosed, BoseBurningGenerates, and the existence of a seed of the target cardinality.",
+      "hypotheses": "The target set is closed at the two uses required by the nondegeneracy comparison, for K and for the full carrier.",
+      "nonvacuity": "The subsystem itself is an admissible generating seed. Each singleton has lazy number one.",
+      "quantifiers": "The lazy minimum ranges over seeds contained in the subsystem. The generation test ranges over every completion-closed superset of the seed.",
+      "scope_and_credit": "This matches the lazy burning definition in §1, page 3, and the generation and closure in Definition 3.2 and Theorem 3.3 on page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton ambient system has no nonempty proper subsystem. Positivity of the lazy number of any nonempty H makes natural subtraction by one agree with the intended difference.",
+      "clause": "nondegenerate",
+      "conclusion": "For each such K its lazy burning number must equal the lazy burning number of the ambient system minus one.",
+      "definitions": "The relation K ⊂ L expresses strict inclusion, and closure under completion characterizes subsystems of a Steiner triple system.",
+      "dependencies": "Maximality is tested among closed sets and both sides of the equality use the same lazy-number function.",
+      "hypotheses": "Nondegeneracy is assumed for the base H. The internal filters require K to be nonempty, proper, closed, and maximal by inclusion.",
+      "nonvacuity": "In a one-block system the maximal proper subsystems are singletons with lazy number one, while the base lazy number is two.",
+      "quantifiers": "Every nonempty closed proper K is tested when every strictly larger closed L equals the full carrier.",
+      "scope_and_credit": "Definition 3.6 on page 13 gives this nondegeneracy condition. The registered scope works with nonempty subsystems inside the finite nonempty carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The layer successor wraps from 2 to 0. A singleton base has only the vertical block, and diagonals are idempotent.",
+      "clause": "bose-blocks",
+      "conclusion": "The translated points use finProdFinEquiv and the resulting system on Fin (n * 3) has exactly the indicated vertical and tilted blocks.",
+      "definitions": "Within a fiber the layer completion is minus the sum modulo three. For distinct base points at the same layer i the third layer is i+1, and each mixed-layer pair recovers the appropriate tilted block.",
+      "dependencies": "The product completion uses the original operation, modular layer arithmetic, and the point bijection finProdFinEquiv.",
+      "hypotheses": "The construction uses a Steiner operation on all pairs and the proof fields establish the three operation laws on the product.",
+      "nonvacuity": "Every nonempty base has a nonempty tripled system and in particular gives a vertical block over any chosen point.",
+      "quantifiers": "Vertical blocks range over all base points. Tilted blocks range over distinct pairs of base points and all three cyclic layers.",
+      "scope_and_credit": "The fixed archive adopts Construction 2.17 of reference [20] as cited in §5, page 19. The adjacent affine-dimension assertion corresponds to coordinatewise tripling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero has one point. Equal pairs use the idempotent extension and the distinct-pair requirement places no condition on their binary sum.",
+      "clause": "projective-family",
+      "conclusion": "The coordinate identities guarantee preservation of blocks and the bijection induces an isomorphism with the projective system.",
+      "definitions": "The projective points are the nonzero binary vectors. Each point of binary projective space has a unique nonzero vector representative.",
+      "dependencies": "The predicate uses the finite binary field as Fin 2 with coordinatewise addition, a subtype, and a point equivalence.",
+      "hypotheses": "The pair is required to be distinct so its binary sum is nonzero, the correct domain for the prescribed third point.",
+      "nonvacuity": "The identity on the binary vector model exhibits a qualifying bijection for that model.",
+      "quantifiers": "A natural dimension and a point bijection are existentially quantified, with preservation required on each coordinate of every distinct pair.",
+      "scope_and_credit": "Definition 4.1 on page 16 gives this projective family. It is one of the alternatives in the registered conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero gives the one-point space. On the diagonal, minus twice a coordinate is that same coordinate in Fin 3.",
+      "clause": "affine-family",
+      "conclusion": "The coordinate identities imply preservation of all blocks under the bijection with the affine triple system.",
+      "definitions": "The model has all ternary vectors and the third point is the unique vector making the sum of the three points zero.",
+      "dependencies": "Fin 3 provides modular additive arithmetic, and the function type over Fin d gives all coordinates of a vector.",
+      "hypotheses": "For distinct input points this is the block rule. For equal input points the identity follows from idempotence and characteristic three.",
+      "nonvacuity": "The ternary vector model with its ordinary ternary completion gives the identity isomorphism for every natural dimension.",
+      "quantifiers": "A natural dimension and a point bijection are existentially quantified. The displayed identity holds for every pair and every coordinate.",
+      "scope_and_credit": "Definition 4.2 on page 16 gives this affine family. It supplies the second geometric alternative in the registered conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is included and satisfies the geometric conclusion. Equal burning numbers do not activate the implication.",
+      "clause": "strict-implication",
+      "conclusion": "The conclusion is the geometric disjunction. The strict inequality is in the antecedent, with any positive increase sufficient to trigger it.",
+      "definitions": "The two burns are ordinary minima for H and for its specified Bose tripling. Both family predicates assert point isomorphisms.",
+      "dependencies": "The implication depends on the ordinary number, the Bose operation, the nondegeneracy predicate, and the two isomorphism predicates in this frozen target.",
+      "hypotheses": "The base is nondegenerate and its ordinary burning number is strictly smaller than the ordinary burning number of the Bose system.",
+      "nonvacuity": "The fixed upstream result supplies a nondegenerate cyclic order-13 witness with ordinary numbers 5 and 6, where both family predicates fail.",
+      "quantifiers": "The proposition quantifies over all orders and systems, with a positive order and the two remaining hypotheses required before the geometric conclusion.",
+      "scope_and_credit": "Burgess and coauthors pose the §5 question. TrureTuring issue #34982 fixes the Bose and disjunctive reading, and the pinned result refutes that reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ea271fb29e183552c5acdc8ef992d8a14a4f01a35ebb995c8536708624cf201",
+  "repository": "lean4human/L4H-20261210-073410-9113-BurgessBoseTriplingOrdinaryBurning",
+  "reviewer_operation": "site-review-hiFTE1AdZ1GtU6dUHYMRV-O9G6XXVgd7bo3B6DQ7-CA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the finite Steiner carrier and block operation, ordinary round legality and the minimum length, lazy closure and nondegeneracy, both Bose block rules, each geometric family, and the complete direction of the universal implication. Every source excerpt occurs verbatim in the frozen README, and each Lean fragment occurs verbatim in the frozen Target. The arXiv definitions support these clauses together with the registered construction and disjunctive reading in issue #34982. The independent doubling, coordinatewise-tripling, and lazy-burning questions are identified at their own coordinates.",
+  "source_digest": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5",
+  "target_id": "proposition"
+}

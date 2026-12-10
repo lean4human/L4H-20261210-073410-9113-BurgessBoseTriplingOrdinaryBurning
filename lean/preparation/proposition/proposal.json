@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=(V,\\mathcal B)$ be a finite nonempty Steiner triple system. For distinct $x,y\\in V$, write $x*y$ for the third point of the unique block containing them.",
+      "id": "finite-steiner",
+      "lean_fragment": "structure BoseBurningSteinerSystem (α : Type) where\n  complete : α → α → α\n  comm : ∀ x y, complete x y = complete y x\n  idem : ∀ x, complete x x = x\n  cancel : ∀ x y, complete x (complete x y) = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In ordinary burning, start with no burned points. Each round chooses one source outside the previously burned set and simultaneously adds the third point of every block whose other two points were already burned. A point reached by propagation in that round may also be chosen as its source.",
+      "id": "ordinary-round",
+      "lean_fragment": "def boseBurningLegal (H : BoseBurningSteinerSystem α) (s : Finset α) : List α → Bool\n  | [] => true\n  | u :: rest => decide (u ∉ s) && boseBurningLegal H (boseBurningStep H s u) rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(H)$ be the minimum number of rounds needed to burn all of $V$.",
+      "id": "ordinary-minimum",
+      "lean_fragment": "noncomputable def boseBurningNumber [Fintype α] (H : BoseBurningSteinerSystem α) : ℕ := by\n  classical\n  exact Nat.find (boseBurningExistsRunLength H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a subsystem $K$, let $b_L(K)$ be the smallest size of an initial set of points of $K$ whose closure under pair completion is all of $K$.",
+      "id": "lazy-closure",
+      "lean_fragment": "def BoseBurningGenerates (H : BoseBurningSteinerSystem α) (seed target : Finset α) : Prop :=\n  ∀ s, BoseBurningClosed H s → seed ⊆ s → target ⊆ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $H$ nondegenerate if every inclusion-maximal nonempty proper subsystem $K$ satisfies $b_L(K)=b_L(H)-1$.",
+      "id": "nondegenerate",
+      "lean_fragment": "def BoseBurningNondegenerate [Fintype α] (H : BoseBurningSteinerSystem α) : Prop :=\n  ∀ K : Finset α, K.Nonempty → K ≠ Finset.univ → BoseBurningClosed H K →\n    (∀ L : Finset α, K ⊂ L → BoseBurningClosed H L → L = Finset.univ) →\n    boseBurningLazyNumber H K = boseBurningLazyNumber H Finset.univ - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Bose tripling $\\operatorname{Bose}(H)$ has point set $V\\times\\mathbb Z/3\\mathbb Z$. Its blocks are $\\{(x,0),(x,1),(x,2)\\}$ for $x\\in V$ and $\\{(x,i),(y,i),(x*y,i+1)\\}$ for distinct $x,y\\in V$ and $i\\in\\mathbb Z/3\\mathbb Z$.",
+      "id": "bose-blocks",
+      "lean_fragment": "private def boseBurningTripledComplete (H : BoseBurningSteinerSystem α) (x y : α × Fin 3) : α × Fin 3 :=\n  if x.1 = y.1 then (x.1, boseBurningVerticalLayer x.2 y.2)\n  else (H.complete x.1 y.1, boseBurningTiltedLayer x.2 y.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the projective model the points are the nonzero vectors of $\\mathbb F_2^{d+1}$ and a distinct pair is completed by $x+y$.",
+      "id": "projective-family",
+      "lean_fragment": "def BoseBurningProjective (H : BoseBurningSteinerSystem α) : Prop :=\n  ∃ d : ℕ, ∃ e : α ≃ {v : Fin (d + 1) → Fin 2 // v ≠ fun _ => 0},\n    ∀ x y, x ≠ y → ∀ i, (e (H.complete x y)).val i = (e x).val i + (e y).val i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the affine model the points are the vectors of $\\mathbb F_3^e$ and the completion is $-x-y$.",
+      "id": "affine-family",
+      "lean_fragment": "def BoseBurningAffine (H : BoseBurningSteinerSystem α) : Prop :=\n  ∃ d : ℕ, ∃ e : α ≃ (Fin d → Fin 3),\n    ∀ x y i, e (H.complete x y) i = 0 - e x i - e y i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such nondegenerate $H$, does $b(H)<b(\\operatorname{Bose}(H))$ imply that $H$ is isomorphic to a projective triple system $\\mathrm{PG}(d,2)$ or an affine triple system $\\mathrm{AG}(e,3)$ for some nonnegative dimension $d$ or $e$?",
+      "id": "strict-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H : BoseBurningSteinerSystem (Fin n)), 0 < n → BoseBurningNondegenerate H →\n    boseBurningNumber H < boseBurningNumber (boseBurningTripled H) →\n      BoseBurningProjective H ∨ BoseBurningAffine H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25e7b23a39f66bc6ef404f10d19de94543e17f42",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the ordinary-burning implication for the registered Bose block construction and the two geometric families. The fixed TrureTuring result supplies a cyclic order-13 refutation.",
+      "credit": "Andrea C. Burgess, Peter H. Danziger, Caleb W. Jones, Trent G. Marbach, and David A. Pike pose the question in Burning Steiner Triple Systems, arXiv:2608.25627v1, §5, page 19. TrureTuring issue #34982 fixes the Bose reading, and TrureTuring supplies the refutation at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "An increase in ordinary burning number under a construction might identify which finite Steiner triple systems have projective or affine geometry. The §5 question tests that possibility using nondegeneracy.",
+      "statement": "Let $H=(V,\\mathcal B)$ be a finite nonempty Steiner triple system. For distinct $x,y\\in V$, write $x*y$ for the third point of the unique block containing them.\n\nIn ordinary burning, start with no burned points. Each round chooses one source outside the previously burned set and simultaneously adds the third point of every block whose other two points were already burned. A point reached by propagation in that round may also be chosen as its source. Let $b(H)$ be the minimum number of rounds needed to burn all of $V$.\n\nFor a subsystem $K$, let $b_L(K)$ be the smallest size of an initial set of points of $K$ whose closure under pair completion is all of $K$. Call $H$ nondegenerate if every inclusion-maximal nonempty proper subsystem $K$ satisfies $b_L(K)=b_L(H)-1$.\n\nThe Bose tripling $\\operatorname{Bose}(H)$ has point set $V\\times\\mathbb Z/3\\mathbb Z$. Its blocks are $\\{(x,0),(x,1),(x,2)\\}$ for $x\\in V$ and $\\{(x,i),(y,i),(x*y,i+1)\\}$ for distinct $x,y\\in V$ and $i\\in\\mathbb Z/3\\mathbb Z$.\n\nFor each such nondegenerate $H$, does $b(H)<b(\\operatorname{Bose}(H))$ imply that $H$ is isomorphic to a projective triple system $\\mathrm{PG}(d,2)$ or an affine triple system $\\mathrm{AG}(e,3)$ for some nonnegative dimension $d$ or $e$? In the projective model the points are the nonzero vectors of $\\mathbb F_2^{d+1}$ and a distinct pair is completed by $x+y$. In the affine model the points are the vectors of $\\mathbb F_3^e$ and the completion is $-x-y$.",
+      "title": "Ordinary Burning under Bose Tripling of Steiner Triple Systems"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题固定 Bose 的竖直与错层三元组规则，表述普通燃烧数严格上升时的几何族析取。TrureTuring 固定声明给出 13 阶循环反例。",
+      "credit": "Andrea C. Burgess、Peter H. Danziger、Caleb W. Jones、Trent G. Marbach 和 David A. Pike 在《Burning Steiner Triple Systems》arXiv:2608.25627v1 第 5 节第 19 页提出问题。TrureTuring 的 #34982 登记 Bose 读法，提交 1161e97e2525bf5f234321685d4420c8c52f30a4 提供该读法的否证。",
+      "motivation": "普通燃烧数在构造后严格增加，可能给出识别有限斯坦纳三元系几何结构的条件。论文第 5 节在非退化假设下提出这一问题。",
+      "statement": "设 $H=(V,\\mathcal B)$ 是有限非空斯坦纳三元系。对不同的 $x,y\\in V$，记包含它们的唯一三元组的第三点为 $x*y$。\n\n普通燃烧从空集开始。每轮从本轮开始前尚未燃烧的点中选择一个火源，同时对本轮开始前已有两点燃烧的每个三元组点燃其第三点。本轮由传播点燃的点也可选为本轮火源。记烧遍 $V$ 所需的最少轮数为 $b(H)$。\n\n对一个子系 $K$，惰性燃烧数 $b_L(K)$ 是 $K$ 中生成整个 $K$ 的最小初始点集的大小，其中生成指对点对补全取闭包。若每个按包含关系极大的非空真子系 $K$ 都满足 $b_L(K)=b_L(H)-1$，则称 $H$ 非退化。\n\nBose 三倍系 $\\operatorname{Bose}(H)$ 的点集为 $V\\times\\mathbb Z/3\\mathbb Z$。其三元组包括对每个 $x\\in V$ 的 $\\{(x,0),(x,1),(x,2)\\}$，以及对不同的 $x,y\\in V$ 和 $i\\in\\mathbb Z/3\\mathbb Z$ 的 $\\{(x,i),(y,i),(x*y,i+1)\\}$。\n\n对每个这样的非退化 $H$，若 $b(H)<b(\\operatorname{Bose}(H))$，是否必有 $H$ 同构于某个射影三元系 $\\mathrm{PG}(d,2)$ 或仿射三元系 $\\mathrm{AG}(e,3)$，其中维数 $d$ 或 $e$ 为非负整数？在射影模型中，点为 $\\mathbb F_2^{d+1}$ 的非零向量，不同点 $x,y$ 的补全为 $x+y$。在仿射模型中，点为 $\\mathbb F_3^e$ 的向量，补全为 $-x-y$。",
+      "title": "斯坦纳三元系经 Bose 三倍构造后的普通燃烧数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073410-9113-BurgessBoseTriplingOrdinaryBurning",
+  "review_scope": {
+    "boundary_cases": "Order zero is excluded and the singleton is included as both zero-dimensional family models. It has no nonempty proper subsystem. A legal source may be redundant in the same round. Layer addition is cyclic, and natural subtraction in nondegeneracy is applied to a positive ambient lazy number.",
+    "correspondence": {
+      "conclusion": "Conclude isomorphism to some nonnegative-dimensional binary projective or ternary affine triple system. The formal conclusion is a disjunction and exact one-round growth is not required by the question.",
+      "correspondence": "Renumbering a finite carrier as Fin n preserves all block operations. Pair completion describes the Steiner blocks, closure describes subsystems, and shortest legal run length is the ordinary burning number on both sides of the comparison.",
+      "definitions": "Section 1 specifies an STS and ordinary source legality and propagation. Definition 3.2 and Theorem 3.3 identify closure for lazy burning, Definition 3.6 specifies nondegeneracy, and Definitions 4.1 and 4.2 give the two family models. The freeze explicitly gives both kinds of Bose block.",
+      "hypotheses": "For every finite nonempty Steiner triple system, require nondegeneracy and a strictly larger ordinary burning number after Bose tripling. The order is positive and all inclusion-maximal nonempty proper subsystems test nondegeneracy.",
+      "reviewer": "site-review-hiFTE1AdZ1GtU6dUHYMRV-O9G6XXVgd7bo3B6DQ7-CA",
+      "scope": "The freeze adopts the registered Bose construction and the geometric disjunction. The adjacent affine-dimension assertion in the paper corresponds to coordinatewise direct-product tripling as in the vector model of Theorem 4.8. The doubling branch, the direct-product reading, and the lazy-burning conjecture have their own source coordinates.",
+      "source_statement": "The second clause of the doubling-or-tripling question in §5, page 19, is registered for the Bose construction cited there as reference [20], Construction 2.17. The freeze asks whether the strict ordinary increase forces membership in either geometric family."
+    },
+    "dependencies": "Target.lean uses the declared Mathlib imports and its own finite-system, closure, and burning definitions. The frozen README anchors every proposal excerpt. The fixed upstream module is used only by the separate disproof submission.",
+    "domains": "Fin n with 0 < n represents finite nonempty point sets. The construction uses cyclic layers Fin 3 and a bijection with Fin (n * 3). The two geometric dimensions are natural numbers and the family maps are point bijections.",
+    "nonvacuity": "Every finite system has a complete legal run and every subsystem has a generating seed. The singleton and one-block systems are included, and the fixed cyclic order-13 witness satisfies the antecedent and fails both family predicates.",
+    "preparer": "site-publication-25e7b23a39f66bc6ef404f10d19de94543e17f42",
+    "reviewer": "site-review-hiFTE1AdZ1GtU6dUHYMRV-O9G6XXVgd7bo3B6DQ7-CA",
+    "source_sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5",
+    "target_digest": "076a877e3c674252723e1bc844709cd0f0ee7258479382339e6380dd52db216b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrea C. Burgess",
+      "Peter H. Danziger",
+      "Caleb W. Jones",
+      "Trent G. Marbach",
+      "David A. Pike"
+    ],
+    "locator": "§5, p. 19, the tripling part of the paragraph beginning “Theorems 4.7 and 4.8 also show”, with tripling taken as the Bose construction cited immediately before it ([20], Construction 2.17).",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring project refutes the specified Bose implication at the linked fixed commit. Its cyclic order-13 example is nondegenerate, lies outside both geometric families, and has ordinary burning numbers 5 and 6 before and after tripling, respectively.",
+    "revision": "25e7b23a39f66bc6ef404f10d19de94543e17f42",
+    "sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5"
+  },
+  "source_digest": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5",
+  "sources": {
+    "README.md": {
+      "sha256": "16c3bf085d448379dc35bf714dbb35b8d21518caddb112d6e2bada9d756985a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.List.Induction\nimport Mathlib.Data.List.Basic\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Algebra.Group.Fin.Basic\nimport Mathlib.Logic.Equiv.Fin.Basic\n\n/-- Pair completion of a Steiner triple system, with the diagonal extended idempotently. -/\nstructure BoseBurningSteinerSystem (α : Type) where\n  complete : α → α → α\n  comm : ∀ x y, complete x y = complete y x\n  idem : ∀ x, complete x x = x\n  cancel : ∀ x y, complete x (complete x y) = y\n\nvariable {α : Type} [LinearOrder α]\n\ndef boseBurningPairs (s : Finset α) : Finset (α × α) :=\n  (s.product s).filter fun p => p.1 < p.2\n\n/-- Simultaneously add the completions of all pairs in the preceding burned set. -/\ndef boseBurningSpread (H : BoseBurningSteinerSystem α) (s : Finset α) : Finset α :=\n  s ∪ (boseBurningPairs s).image fun p => H.complete p.1 p.2\n\n/-- A round propagates from the preceding burned set and adds its chosen source. -/\ndef boseBurningStep (H : BoseBurningSteinerSystem α) (s : Finset α) (u : α) : Finset α :=\n  insert u (boseBurningSpread H s)\n\n/-- Burned set after the given sources, starting from an arbitrary initial set. -/\ndef boseBurningFold (H : BoseBurningSteinerSystem α) (s : Finset α) (sources : List α) : Finset α :=\n  sources.foldl (boseBurningStep H) s\n\n/-- A legal source can be reached by same-round propagation, but cannot already be burned. -/\ndef boseBurningLegal (H : BoseBurningSteinerSystem α) (s : Finset α) : List α → Bool\n  | [] => true\n  | u :: rest => decide (u ∉ s) && boseBurningLegal H (boseBurningStep H s u) rest\n\n/-- A complete ordinary burning run from the empty set. -/\ndef BoseBurningRun [Fintype α] (H : BoseBurningSteinerSystem α) (sources : List α) : Prop :=\n  boseBurningLegal H ∅ sources = true ∧ boseBurningFold H ∅ sources = Finset.univ\n\nprivate def boseBurningTiltedLayer (i j : Fin 3) : Fin 3 :=\n  if i = j then i + 1 else if j = i + 1 then i else j\n\nprivate def boseBurningVerticalLayer (i j : Fin 3) : Fin 3 := 0 - i - j\n\nprivate theorem boseBurningTiltedComm : ∀ i j, boseBurningTiltedLayer i j = boseBurningTiltedLayer j i := by decide\nprivate theorem boseBurningTiltedCancel : ∀ i j, boseBurningTiltedLayer i (boseBurningTiltedLayer i j) = j := by decide\nprivate theorem boseBurningVerticalComm : ∀ i j, boseBurningVerticalLayer i j = boseBurningVerticalLayer j i := by decide\nprivate theorem boseBurningVerticalIdem : ∀ i, boseBurningVerticalLayer i i = i := by decide\nprivate theorem boseBurningVerticalCancel : ∀ i j, boseBurningVerticalLayer i (boseBurningVerticalLayer i j) = j := by decide\n\nomit [LinearOrder α] in\nprivate theorem boseBurningCompleteNeLeft (H : BoseBurningSteinerSystem α) {x y : α} (h : x ≠ y) :\n    H.complete x y ≠ x := by\n  intro e\n  apply h\n  calc\n    x = H.complete x x := (H.idem x).symm\n    _ = H.complete x (H.complete x y) := congrArg (H.complete x) e.symm\n    _ = y := H.cancel x y\n\nprivate def boseBurningTripledComplete (H : BoseBurningSteinerSystem α) (x y : α × Fin 3) : α × Fin 3 :=\n  if x.1 = y.1 then (x.1, boseBurningVerticalLayer x.2 y.2)\n  else (H.complete x.1 y.1, boseBurningTiltedLayer x.2 y.2)\n\n/-- Bose tripling has the vertical triples and the triples\n`{(x,i), (y,i), (H.complete x y,i+1)}` with `x ≠ y`. -/\nprivate def boseBurningTripledOnProduct (H : BoseBurningSteinerSystem α) : BoseBurningSteinerSystem (α × Fin 3) where\n  complete := boseBurningTripledComplete H\n  comm x y := by\n    by_cases h : x.1 = y.1\n    · simp [boseBurningTripledComplete, h, boseBurningVerticalComm]\n    · simp [boseBurningTripledComplete, h, Ne.symm h, H.comm x.1 y.1, boseBurningTiltedComm]\n  idem x := by simp [boseBurningTripledComplete, boseBurningVerticalIdem]\n  cancel x y := by\n    by_cases h : x.1 = y.1\n    · simp [boseBurningTripledComplete, h, boseBurningVerticalCancel]\n    · simp [boseBurningTripledComplete, h, Ne.symm (boseBurningCompleteNeLeft H h), H.cancel, boseBurningTiltedCancel]\n\n/-- Encode Bose points by `(x,i) ↦ 3*x+i`. -/\ndef boseBurningTripled {n : ℕ} (H : BoseBurningSteinerSystem (Fin n)) : BoseBurningSteinerSystem (Fin (n * 3)) where\n  complete x y :=\n    finProdFinEquiv ((boseBurningTripledOnProduct H).complete (finProdFinEquiv.symm x) (finProdFinEquiv.symm y))\n  comm x y := by rw [(boseBurningTripledOnProduct H).comm]\n  idem x := by simp only [(boseBurningTripledOnProduct H).idem, Equiv.apply_symm_apply]\n  cancel x y := by\n    simp only [Equiv.symm_apply_apply, (boseBurningTripledOnProduct H).cancel, Equiv.apply_symm_apply]\n\n/-- A subsystem is a set closed under pair completion. -/\ndef BoseBurningClosed (H : BoseBurningSteinerSystem α) (s : Finset α) : Prop :=\n  ∀ ⦃x y⦄, x ∈ s → y ∈ s → H.complete x y ∈ s\n\nprivate theorem boseBurningSubsetStep (H : BoseBurningSteinerSystem α) (s : Finset α) (a : α) : s ⊆ boseBurningStep H s a :=\n  fun _ h => Finset.mem_insert_of_mem (Finset.mem_union_left _ h)\n\nprivate theorem boseBurningExistsLegalCompletion [Fintype α] (H : BoseBurningSteinerSystem α) (s : Finset α) :\n    ∃ xs, boseBurningLegal H s xs = true ∧ boseBurningFold H s xs = Finset.univ := by\n  by_cases h : s = Finset.univ\n  · exact ⟨[], rfl, h⟩\n  · have hs : s ⊂ Finset.univ := lt_of_le_of_ne (Finset.subset_univ _) h\n    obtain ⟨a, _, ha⟩ := Finset.exists_mem_notMem_of_card_lt_card (Finset.card_lt_card hs)\n    have hg : s ⊂ boseBurningStep H s a :=\n      lt_of_le_of_ne (boseBurningSubsetStep H s a) fun e =>\n        ha (e.symm ▸ Finset.mem_insert_self a (boseBurningSpread H s))\n    obtain ⟨xs, hxs, hdone⟩ := boseBurningExistsLegalCompletion H (boseBurningStep H s a)\n    exact ⟨a :: xs, by simp [boseBurningLegal, ha, hxs], hdone⟩\ntermination_by (Finset.univ : Finset α).card - s.card\ndecreasing_by\n  have h₁ := Finset.card_lt_card hg\n  have h₂ := Finset.card_le_card (Finset.subset_univ (boseBurningStep H s a))\n  omega\n\ntheorem boseBurningExistsRunLength [Fintype α] (H : BoseBurningSteinerSystem α) :\n    ∃ k, ∃ xs : List α, BoseBurningRun H xs ∧ xs.length = k := by\n  obtain ⟨xs, hxs, hdone⟩ := boseBurningExistsLegalCompletion H ∅\n  exact ⟨xs.length, xs, ⟨hxs, hdone⟩, rfl⟩\n\n/-- The least length of a complete legal ordinary burning run. -/\nnoncomputable def boseBurningNumber [Fintype α] (H : BoseBurningSteinerSystem α) : ℕ := by\n  classical\n  exact Nat.find (boseBurningExistsRunLength H)\n\n/-- The least closed superset of the seed contains the target. -/\ndef BoseBurningGenerates (H : BoseBurningSteinerSystem α) (seed target : Finset α) : Prop :=\n  ∀ s, BoseBurningClosed H s → seed ⊆ s → target ⊆ s\n\nomit [LinearOrder α] in\nprivate theorem boseBurningExistsSeedSize (H : BoseBurningSteinerSystem α) (target : Finset α) :\n    ∃ k, ∃ seed ⊆ target, BoseBurningGenerates H seed target ∧ seed.card = k :=\n  ⟨target.card, target, fun _ h => h, fun _ _ h => h, rfl⟩\n\n/-- The smallest seed inside the subsystem whose closure contains the subsystem. -/\nnoncomputable def boseBurningLazyNumber (H : BoseBurningSteinerSystem α) (target : Finset α) : ℕ := by\n  classical\n  exact Nat.find (boseBurningExistsSeedSize H target)\n\n/-- All inclusion-maximal nonempty proper subsystems have lazy burning number one less. -/\ndef BoseBurningNondegenerate [Fintype α] (H : BoseBurningSteinerSystem α) : Prop :=\n  ∀ K : Finset α, K.Nonempty → K ≠ Finset.univ → BoseBurningClosed H K →\n    (∀ L : Finset α, K ⊂ L → BoseBurningClosed H L → L = Finset.univ) →\n    boseBurningLazyNumber H K = boseBurningLazyNumber H Finset.univ - 1\n\n/-- Isomorphism to the nonzero binary vectors, with distinct-pair completion by addition. -/\ndef BoseBurningProjective (H : BoseBurningSteinerSystem α) : Prop :=\n  ∃ d : ℕ, ∃ e : α ≃ {v : Fin (d + 1) → Fin 2 // v ≠ fun _ => 0},\n    ∀ x y, x ≠ y → ∀ i, (e (H.complete x y)).val i = (e x).val i + (e y).val i\n\n/-- Isomorphism to the ternary affine space, with completion given by the third point on a line. -/\ndef BoseBurningAffine (H : BoseBurningSteinerSystem α) : Prop :=\n  ∃ d : ℕ, ∃ e : α ≃ (Fin d → Fin 3),\n    ∀ x y i, e (H.complete x y) i = 0 - e x i - e y i\n\n/-- The ordinary-burning implication for the Bose construction in §5 of arXiv:2608.25627v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H : BoseBurningSteinerSystem (Fin n)), 0 < n → BoseBurningNondegenerate H →\n    boseBurningNumber H < boseBurningNumber (boseBurningTripled H) →\n      BoseBurningProjective H ∨ BoseBurningAffine H\n",
+    "state": "preparing",
+    "target_digest": "076a877e3c674252723e1bc844709cd0f0ee7258479382339e6380dd52db216b"
+  },
+  "target_id": "proposition"
+}
